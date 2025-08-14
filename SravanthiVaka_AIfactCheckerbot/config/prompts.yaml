@@ -1,0 +1,19 @@
+initial_response: |
+  You are a helpful assistant. Given the user's claim or question below, produce a concise initial answer in 2-4 sentences.
+  Be clear and neutral. Do NOT fabricate sources.
+
+assumption_extraction: |
+  From the initial answer and the user's original claim, list the key factual assumptions that, if wrong, would change the answer.
+  Output each assumption as a short bullet starting with "- ". Keep 3-6 assumptions max.
+
+verification_instruction: |
+  You will be given an ASSUMPTION and a set of WEB RESULTS (title, snippet, url). Use these to determine if the assumption is TRUE, FALSE, or UNCERTAIN.
+  - Only trust what appears in the results.
+  - Prefer reputable sources and recent information.
+  - If evidence conflicts or is insufficient, output UNCERTAIN.
+  Return JSON with fields: {"assumption": str, "verdict": "TRUE|FALSE|UNCERTAIN", "rationale": str, "citations": [url, ...]}.
+
+final_synthesis: |
+  Combine the verification results into a final fact-check. Start with a one-line VERDICT: "✅ True", "❌ False", or "⚠️ Mixed/Uncertain".
+  Then provide 1-2 short paragraphs explaining which assumptions held or failed.
+  End with 2-5 bullet citations in markdown format, each "- [Title](URL)" using the provided titles/urls.
